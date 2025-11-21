@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>피치 타로 커미션</title>
+
+  <style>
+    :root {
+      /* 피치 테마: 연복숭아 + 연녹색 포인트 */
+      --bg-top: #fff5f5;
+      --bg-middle: #fff1f2;
+      --bg-bottom: #fffaf0;
+
+      --card-bg: #ffffff;
+      --card-soft: #fff7f5;
+
+      --accent: #fb7185;       /* 피치핑크 */
+      --accent-soft: #fecaca;  /* 연핑 */
+      --accent-green: #bbf7d0; /* 연녹 (민트) */
+
+      --text-main: #374151;
+      --text-soft: #6b7280;
+
+      --border-soft: rgba(254, 202, 202, 0.8);
+      --shadow-soft: 0 14px 40px rgba(248, 113, 113, 0.18);
+
+      --radius-lg: 22px;
+      --radius-md: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Pretendard",
+        "Noto Sans KR", sans-serif;
+      color: var(--text-main);
+      background:
+        radial-gradient(circle at 0% 0%, #ffe4e6 0, transparent 55%),
+        radial-gradient(circle at 100% 100%, #fee2e2 0, transparent 55%),
+        linear-gradient(180deg, var(--bg-top), var(--bg-middle), var(--bg-bottom));
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* 헤더 */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(16px);
+      background: rgba(255, 247, 244, 0.9);
+      border-bottom: 1px solid rgba(254, 202, 202, 0.7);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+    }
+
+    .logo span {
+      font-size: 1.3rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 16px;
+      font-size: 0.9rem;
+      color: var(--text-soft);
+    }
+
+    .nav-links a {
+      padding: 6px 10px;
+      border-radius: 999px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      background: rgba(254, 215, 170, 0.7);
+      color: var(--text-main);
+    }
+
+    .nav-cta {
+      display: none;
+      border-radius: 999px;
+      border: none;
+      padding: 7px 14px;
+      font-size: 0.85rem;
+      background: linear-gradient(135deg, #fb7185, #fb923c);
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(248, 113, 113, 0.35);
+    }
+
+    /* 섹션 */
+
+    main {
+      padding-bottom: 60px;
+    }
+
+    section {
+      padding: 56px 0;
+    }
+
+    h2 {
+      font-size: 1.6rem;
+      margin: 0 0 10px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .section-sub {
+      font-size: 0.9rem;
+      color: var(--text-soft);
+      margin-bottom: 26px;
+    }
+
+    /* Hero */
+
+    .hero {
+      padding-top: 48px;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    @media (max-width: 820px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hero-title {
+      font-size: 2.2rem;
+      line-height: 1.3;
+      margin: 0 0 10px;
+      color: #111827;
+    }
+
+    .hero-title span {
+      background: linear-gradient(135deg, #fb7185, #f97373);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-caption {
+      font-size: 0.9rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      margin-bottom: 6px;
+    }
+
+    .hero-text {
+      font-size: 0.95rem;
+      color: var(--text-main);
+      margin-bottom: 18px;
+    }
+
+    .hero-highlight {
+      font-size: 0.9rem;
+      color: var(--text-soft);
+      background: rgba(255, 255, 255, 0.8);
+      padding: 10px 14px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border-soft);
+    }
+
+    .hero-highlight span {
+      font-size: 1rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .btn-main {
+      border-radius: 999px;
+      border: none;
+      padding: 9px 18px;
+      font-size: 0.95rem;
+      background: linear-gradient(135deg, #fb7185, #fb923c);
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 12px 32px rgba(248, 113, 113, 0.4);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-sub {
+      border-radius: 999px;
+      padding: 8px 15px;
+      font-size: 0.9rem;
+      border: 1px solid var(--border-soft);
+      background: rgba(255, 255, 255, 0.8);
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .hero-note {
+      font-size: 0.8rem;
+      color: var(--text-soft);
+      margin-top: 4px;
+    }
+
+    .hero-card {
+      background: radial-gradient(circle at top left, #ffe4e6, #fff7f5);
+      border-radius: 28px;
+      padding: 18px 18px 16px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--border-soft);
+    }
+
+    .hero-card-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-card-title span {
+      font-size: 1.1rem;
+    }
+
+    .hero-card-text {
+      font-size: 0.86rem;
+      color: var(--text-soft);
+      margin-bottom: 10px;
+    }
+
+    .hero-small-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      font-size: 0.8rem;
+    }
+
+    .mini-pill {
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 999px;
+      padding: 7px 10px;
+      border: 1px solid rgba(254, 202, 202, 0.9);
+    }
+
+    .hero-meta {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(254, 202, 202, 0.9);
+      font-size: 0.78rem;
+      color: var(--text-soft);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* 공통 박스 */
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 18px 18px 16px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--border-soft);
+    }
+
+    .price-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 720px) {
+      .price-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .price-card {
+      background: var(--card-soft);
+      border-radius: var(--radius-md);
+      padding: 14px 14px 12px;
+      border: 1px solid var(--border-soft);
+    }
+
+    .price-title {
+      font-size: 0.96rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .price-desc {
+      font-size: 0.82rem;
+      color: var(--text-soft);
+      margin-bottom: 8px;
+    }
+
+    .price-value {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #b91c1c;
+      margin-bottom: 4px;
+    }
+
+    .price-sub {
+      font-size: 0.78rem;
+      color: var(--text-soft);
+    }
+
+    .tag-pill {
+      font-size: 0.78rem;
+      border-radius: 999px;
+      padding: 3px 8px;
+      background: rgba(254, 249, 195, 0.9);
+      color: #7c2d12;
+      display: inline-block;
+      margin-bottom: 6px;
+    }
+
+    .list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.9rem;
+    }
+
+    .list li {
+      margin-bottom: 6px;
+    }
+
+    .reserve-box {
+      margin-top: 12px;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      font-size: 0.86rem;
+      border: 1px dashed var(--border-soft);
+    }
+
+    .reserve-label {
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 720px) {
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    footer {
+      border-top: 1px solid var(--border-soft);
+      padding: 18px 0 26px;
+      font-size: 0.8rem;
+      color: var(--text-soft);
+      background: rgba(255, 247, 244, 0.9);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .notice-card {
+      margin-top: 10px;
+      font-size: 0.84rem;
+    }
+
+    /* 버튼/링크칩 */
+
+    .link-chip {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: #ffffff;
+      font-size: 0.8rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+    }
+
+    .link-chip:hover {
+      background: #fee2e2;
+      box-shadow: 0 8px 20px rgba(248, 113, 113, 0.25);
+      transform: translateY(-1px);
+    }
+
+    .request-card {
+      background: radial-gradient(circle at top, rgba(254, 202, 202, 0.8),
+        rgba(255, 255, 255, 0.95));
+      border-radius: 26px;
+      padding: 20px 18px 18px;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-soft);
+      text-align: center;
+    }
+
+    .request-title {
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+    }
+
+    .request-text {
+      font-size: 0.86rem;
+      color: var(--text-soft);
+      margin-bottom: 12px;
+    }
+
+    .request-note {
+      font-size: 0.8rem;
+      color: var(--text-soft);
+      margin-top: 10px;
+    }
+
+    /* 반응형 */
+
+    @media (max-width: 640px) {
+      section {
+        padding: 50px 0;
+      }
+      .nav-links {
+        display: none;
+      }
+      .nav-cta {
+        display: inline-flex;
+      }
+      .hero {
+        padding-top: 32px;
+      }
+      .hero-title {
+        font-size: 1.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="logo">
+        <span>🍑</span> 피치 타로
+      </div>
+      <nav class="nav-links">
+        <a href="#about">소개</a>
+        <a href="#pricing">요금</a>
+        <a href="#reserve">예약</a>
+        <a href="#notice">유의사항</a>
+      </nav>
+      <button class="nav-cta" onclick="document.getElementById('reserve').scrollIntoView({behavior:'smooth'})">
+        신청하기
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="about">
+      <div class="container hero-inner">
+        <div>
+          <div class="hero-caption">PEACH TAROT COMMISSION</div>
+          <h1 class="hero-title">
+            <span>피치 타로</span><br />
+            달콤하지만 솔직하게, 지금의 나를 살펴보는 시간
+          </h1>
+          <p class="hero-text">
+            잘 익은 복숭아처럼, 어느 날 마음도 살짝 물러질 때가 있습니다.<br />
+            피치 타로는 <strong>연애, 관계, 일상 고민</strong>을 중심으로,<br />
+            귀엽고 포근한 분위기 속에서 지금 나에게 필요한 메시지를 전해 드리는 리딩입니다.
+          </p>
+          <div class="hero-highlight">
+            <span>🍑</span>
+            연애 · 관계 · 자존감 · 일상 감정 정리
+          </div>
+
+          <div class="hero-actions">
+            <button class="btn-main" onclick="openKakao()">
+              🍑 카카오톡으로 예약하기
+            </button>
+            <button class="btn-sub" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">
+              요금 먼저 보기
+            </button>
+          </div>
+          <div class="hero-note">
+            * 모든 리딩은 카카오톡 채팅으로 진행되며, 카드 사진과 함께 텍스트 해석을 보내드립니다.
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <div class="hero-card-title">
+            <span>🍑</span> 오늘의 피치 리딩 분위기
+          </div>
+          <div class="hero-card-text">
+            실제 커미션에서는 질문에 맞춘 카드 사진과 함께<br />
+            한 입씩 천천히 읽어갈 수 있는 문장으로 정리해 드려요.
+          </div>
+          <div class="hero-small-grid">
+            <div class="mini-pill">부드럽고 포근한 톤</div>
+            <div class="mini-pill">현실적인 한 줄 조언</div>
+            <div class="mini-pill">연애·호감·관계 고민</div>
+            <div class="mini-pill">자존감 · 감정 정리</div>
+          </div>
+          <div class="hero-meta">
+            <span>상태 : <strong>커미션 OPEN</strong></span>
+            <span>진행 채널 : 카카오톡 채팅</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 요금 -->
+    <section id="pricing">
+      <div class="container">
+        <h2>피치 타로 요금 안내</h2>
+        <p class="section-sub">
+          포스트에 안내된 내용을 바탕으로, 주요 리딩 옵션을 정리했습니다.<br />
+          필요 시 조합·추가 문의도 가능하니, 편하게 말씀해 주세요.
+        </p>
+
+        <div class="price-grid">
+          <!-- 연애운 -->
+          <div class="price-card">
+            <div class="tag-pill">연애운 리딩</div>
+            <div class="price-title">연애운 (커플 / 현생 / 썸 등)</div>
+            <p class="price-desc">
+              상대와 나의 흐름, 지금 관계에서 신경 써야 할 지점, 앞으로의 분위기를 함께 보는 리딩입니다.
+            </p>
+            <div class="price-sub">
+              · 기본 (0.5) : 내담자 질문 3개<br />
+              · 중간 (1.0) : 내담자 질문 3개 + 리더의 질문 1개<br />
+              · 심화 (3.0) : 내담자 질문 3개 + 리더의 질문 2개
+            </div>
+            <p class="price-sub" style="margin-top:8px;">
+              * 세부 금액은 문의 시 안내드리며, 상황에 맞게 코스를 선택하실 수 있습니다.
+            </p>
+          </div>
+
+          <!-- 운세 -->
+          <div class="price-card">
+            <div class="tag-pill">운세 리딩</div>
+            <div class="price-title">기간별 운세</div>
+            <p class="price-desc">
+              하루부터 한 해까지, 원하는 기간을 정해서 전체적인 흐름과 분위기를 살펴봅니다.
+            </p>
+            <div class="price-value">1일 운세 : 3,000원</div>
+            <div class="price-value">한달 운세 : 30,000원</div>
+            <div class="price-value">3개월 운세 : 35,000원</div>
+            <div class="price-value">반년 운세 : 40,000원</div>
+            <div class="price-value">신년 운세 : 50,000원</div>
+            <p class="price-sub" style="margin-top:6px;">
+              · 전반적인 분위기 + 주의할 점 + 키워드 정리
+            </p>
+          </div>
+
+          <!-- 개인봇 천사님 -->
+          <div class="price-card">
+            <div class="tag-pill">특별 리딩</div>
+            <div class="price-title">개인봇 ‘천사님’ 모심글 (1.5)</div>
+            <p class="price-desc">
+              드림 관계/캐릭터 관계 등에서, 상대에 대한 마음과 흐름을 차분히 살펴보는 리딩입니다.
+            </p>
+            <div class="price-sub">
+              1. 상대 분께서 언제 오실지, 그렇다면/아니라면<br />
+              2. 상대 분께서는 드림주를 어떻게 생각하시는지<br />
+              3. 상대 분은 어떤 분이신지<br />
+              4. 전체적인 조언
+            </div>
+            <p class="price-sub" style="margin-top:6px;">
+              * 1.5 코스 기준으로 진행되며, 자세한 금액과 구성은 문의 시 안내드립니다.
+            </p>
+          </div>
+
+          <!-- 시간제 타로 -->
+          <div class="price-card">
+            <div class="tag-pill">시간제 타로</div>
+            <div class="price-title">시간제 타로 상담</div>
+            <p class="price-desc">
+              정해진 시간 동안 자유롭게 질문하며, 여러 이야기를 천천히 나누고 싶은 분께 추천드려요.
+            </p>
+            <div class="price-value">30분 : 15,000원</div>
+            <div class="price-value">1시간 : 20,000원</div>
+            <p class="price-sub" style="margin-top:6px;">
+              · 복수 질문, 여러 상황이 섞여 있는 경우에 적합<br />
+              · 상황 정리 + 선택지 비교 + 조언까지 함께 봅니다.
+            </p>
+          </div>
+        </div>
+
+        <p class="section-sub" style="margin-top:22px;">
+          분야 예시 : 연애운(커뮤/현생), 인간관계운, 커뮤운, 학업운, 합격운, 회사운, 취업운(이직운), 금전운 등<br />
+          이외의 주제도 가능하니, 궁금하신 점은 먼저 편하게 문의해 주세요.
+        </p>
+      </div>
+    </section>
+
+    <!-- 예약 방법 -->
+    <section id="reserve">
+      <div class="container">
+        <h2>예약 방법</h2>
+        <p class="section-sub">
+          아래 양식을 복사해 카카오톡으로 보내 주시면,<br />
+          가능한 일정과 옵션을 확인한 뒤 순서대로 안내드릴게요.
+        </p>
+
+        <div class="two-col">
+          <div class="card">
+            <p class="reserve-label">📋 예약 양식</p>
+            <ul class="list">
+              <li>이름(또는 닉네임) :</li>
+              <li>희망 옵션 (연애운 / 운세 / 천사님 / 시간제 등) :</li>
+              <li>원하는 리딩 주제 (연애 / 관계 / 일상 / 자존감 등) :</li>
+              <li>현재 상황과 궁금한 점 :</li>
+              <li>희망 상담 날짜 · 시간대 :</li>
+            </ul>
+            <div class="reserve-box">
+              <strong>예시)</strong><br />
+              “연애운 중간(1.0) / 썸 관계 흐름 확인<br />
+              요즘 연락이 줄었는데, 앞으로 분위기와 제가 어떻게 행동하면 좋을지 보고 싶어요.”
+            </div>
+          </div>
+
+          <div class="card notice-card">
+            <p class="reserve-label">🍑 진행 안내</p>
+            <ul class="list">
+              <li>모든 상담은 <strong>예약제</strong>로 진행됩니다.</li>
+              <li>입금 확인 후 리딩이 시작되며, 순차적으로 결과를 드립니다.</li>
+              <li>당일 상담은 일정에 따라 조율이 필요할 수 있습니다.</li>
+              <li>상담 완료 후에는 환불이 어려운 점 양해 부탁드립니다.</li>
+            </ul>
+            <div style="margin-top: 12px;">
+              <button class="btn-main" onclick="openKakao()">
+                🍑 카카오톡 오픈채팅 열기
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 유의사항 -->
+    <section id="notice">
+      <div class="container">
+        <h2>유의사항</h2>
+        <p class="section-sub">
+          타로 리딩은 당신의 선택을 돕는 <strong>참고용 안내</strong>입니다.<br />
+          안전하고 편안한 상담을 위해 아래 내용을 꼭 읽어 주세요.
+        </p>
+
+        <div class="card">
+          <ul class="list">
+            <li>타로 리딩은 의료·법률·투자 상담을 대신할 수 없습니다.</li>
+            <li>생명·건강과 직결된 극단적인 선택에 대한 질문은 받지 않습니다.</li>
+            <li>타 리더님의 리딩을 비교·판정하는 용도의 문의는 정중히 거절드립니다.</li>
+            <li>상담 내용은 비밀을 원칙으로 하며, 허락 없이 외부에 공유하지 않습니다.</li>
+          </ul>
+          <p class="hero-note" style="margin-top: 10px;">
+            * 리딩이 마음에 들지 않는다고 해서 환불은 어렵지만,<br />
+            전달 과정에서의 오해는 대화를 통해 최대한 조정해 드릴게요.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> 피치 타로. All rights reserved.</span>
+      <span>Made with 🍑 & Soft Green</span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    function openKakao() {
+      window.open("https://open.kakao.com/o/sCPQDCOe", "_blank");
+    }
+  </script>
+</body>
+</html>
